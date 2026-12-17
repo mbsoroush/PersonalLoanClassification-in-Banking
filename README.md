@@ -8,11 +8,11 @@ A supervised machine learning project that predicts **which bank customers are m
 ![XGBoost](https://img.shields.io/badge/Library-XGBoost-189AB4?style=flat-square)
 ![Task](https://img.shields.io/badge/Task-Binary%20Classification-6A5ACD?style=flat-square)
 
-## 📦 Dataset
+## Dataset
 
 The data is hosted on Kaggle and is not stored in this repository:
 
-👉 [Personal Loan Dataset on Kaggle](https://www.kaggle.com/datasets/mbsoroush/personal-loan-dataset) (`Bank_Personal_Loan_Modelling.csv`)
+[Personal Loan Dataset on Kaggle](https://www.kaggle.com/datasets/mbsoroush/personal-loan-dataset) (`Bank_Personal_Loan_Modelling.csv`)
 
 **5,000 customers × 14 columns**, with no missing values and no duplicate rows.
 
@@ -25,7 +25,7 @@ The data is hosted on Kaggle and is not stored in this repository:
 | **Bank relationship** | `Securities Account`, `CD Account` (certificate of deposit), `Online` (internet banking), `CreditCard` (card issued by this bank) |
 | **Dropped** | `ID`, `ZIP Code` |
 
-## 🔄 Workflow
+## Workflow
 
 1. **Cleaning:** `Experience` contains negative values (minimum −3), so they are converted to absolute values. `ID` and `ZIP Code` are dropped, which leaves 11 features and the target.
 2. **EDA:** distribution and box plots for `Age`, `Experience`, `Income`, `CCAvg`, and `Mortgage`; count plots of every categorical feature against loan acceptance; a correlation heatmap; and a pair plot.
@@ -34,7 +34,7 @@ The data is hosted on Kaggle and is not stored in this repository:
 5. **Ensembles:** Voting, Bagging, AdaBoost, Gradient Boosting, and XGBoost.
 6. **Prediction:** a trained model scores a customer record.
 
-## 🔍 What Drives Loan Acceptance?
+## What Drives Loan Acceptance?
 
 Correlation with `Personal Loan`:
 
@@ -50,7 +50,7 @@ Correlation with `Personal Loan`:
 
 Among the features themselves, `Age` and `Experience` are almost identical (0.99), `Income` and `CCAvg` move together (0.65), and `CD Account` is linked to `Securities Account` (0.32) and `CreditCard` (0.28).
 
-## 📊 Results
+## Results
 
 | Model | Key settings | Test split | Accuracy | Macro F1 | 10-fold CV |
 |-------|--------------|:----------:|:--------:|:--------:|:----------:|
@@ -69,7 +69,7 @@ Among the features themselves, `Age` and `Experience` are almost identical (0.99
 
 Cross-validation setups vary slightly between rows (see the notebook).
 
-### ⚖️ Why accuracy alone is misleading
+### Why accuracy alone is misleading
 
 Because about 90.4% of customers decline, a model that predicts "no" for everyone would already score about 90.4% accuracy. The two Naive Bayes models score *below* that baseline. A better test of usefulness is how many of the actual acceptors a model finds:
 
@@ -81,15 +81,15 @@ Because about 90.4% of customers decline, a model that predicts "no" for everyon
 | Gradient Boosting | 0.97 | 0.92 | 0.94 |
 | **Random Forest** | **0.98** | **0.96** | **0.97** |
 
-### 🏆 Best model: Random Forest
+### Best model: Random Forest
 
 The Random Forest correctly identifies 96% of the customers who go on to accept a loan, with 98% precision, while making almost no mistakes on the rest. Gradient Boosting and XGBoost are close behind, and the simpler models (Logistic Regression, KNN, Naive Bayes) miss many acceptors.
 
-## 🔮 Predicting for a New Customer
+## Predicting for a New Customer
 
 The final section shows how to score a customer record with a trained model, using a sample from the dataset.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 PersonalLoanClassification/
@@ -97,7 +97,7 @@ PersonalLoanClassification/
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 1. Clone the repository:
    ```bash
@@ -121,7 +121,7 @@ PersonalLoanClassification/
 
 > Newer seaborn versions deprecate `sns.distplot`. If you hit warnings or errors, replace it with `histplot`/`displot`.
 
-## 🎯 Learning Objectives
+## Learning Objectives
 
 - Clean and explore a banking dataset and spot which features relate to the target
 - Work with an imbalanced classification problem and look beyond accuracy
@@ -129,3 +129,7 @@ PersonalLoanClassification/
 - Tune hyperparameters and judge the effect with test-set and cross-validated scores
 - Evaluate models with confusion matrices, precision-recall curves, and ROC curves
 - Combine models with voting, bagging, and boosting
+
+## License
+
+This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See the [LICENSE](LICENSE) file for details.
